@@ -115,9 +115,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_erasure-core"
-version = "0.4.3"
+version = "0.4.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b693e1dccb5b72487d60902e1294ab0ea19d7ce9696053f78b9ef3c97f9ae80f"
+checksum = "e3aadd7ecd86aa69b7b5a2899797495a951c1a69335871d200aa1c7954d7c8a1"
 
 [[package]]
 name = "rusty_json_turbo"

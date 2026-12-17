@@ -11,7 +11,7 @@ spacedb-sdk = { version = "=0.7.1", default-features = false }
 ffai-core = { version = "=0.8.0" }
 rusty_time-core = { version = "=0.3.1" }
 rusty_xml = { version = "=0.8.3" }
-rusty_erasure = { version = "=0.4.3" }
+rusty_erasure = { version = "=0.4.5" }
 rusty_zstd = { version = "=0.4.1" }
 
 # Its OWN workspace, not a member of the gate's: the parent's
