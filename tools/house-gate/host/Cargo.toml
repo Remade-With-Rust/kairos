@@ -7,14 +7,18 @@ rust-version = "1.95"
 publish = false
 
 [dependencies]
-spacedb-sdk = { version = "=0.7.1", default-features = false }
-ffai-core = { version = "=0.8.0" }
-rusty_time-core = { version = "=0.3.1" }
-rusty_xml = { version = "=0.8.3" }
-rusty_erasure = { version = "=0.4.5" }
-rusty_zstd = { version = "=0.4.1" }
+spacedb-sdk = { version = "0.7.6", default-features = false }
+ffai-core = { version = "0.9.2" }
+rusty_time-core = { version = "0.3.3" }
+rusty_xml = { version = "0.11.3" }
+rusty_erasure = { version = "0.4.5" }
+rusty_zstd = { version = "0.5.5" }
 
 # Its OWN workspace, not a member of the gate's: the parent's
 # `members = ["gate-*"]` does not match `host`, so without this table
 # cargo walks up, finds the parent, and refuses to build at all.
 [workspace]
+
+# spacedb-sdk and ffai-core pull serde_json in; the house fork serves them too.
+[patch.crates-io]
+serde_json = { git = "https://github.com/Remade-With-Rust/rusty_json_turbo", tag = "rusty_json_turbo-v0.3.3" }

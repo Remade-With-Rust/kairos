@@ -1,4 +1,4 @@
-# The allocator seam for the fleet tool. One crate holds the exact pin so the
+# The allocator seam for the fleet tool. One crate names the version so the
 # deliverable (`kairos-cli`) never names `rusty_alloc` itself and no library
 # ever declares a global allocator — the house rule from
 # building-the-new-internet, stack.md section 5.

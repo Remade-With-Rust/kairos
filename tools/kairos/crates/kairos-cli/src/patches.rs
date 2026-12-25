@@ -144,10 +144,10 @@ fn dependency_names(manifests: &[PathBuf], into: &mut BTreeSet<String>) {
             }
             let key = line.trim_start_matches('"');
             let end = key.find([' ', '=', '.', '"']).unwrap_or(0);
-            if end > 0 {
-                if let Some(name) = key.get(..end) {
-                    into.insert(name.to_owned());
-                }
+            if end > 0
+                && let Some(name) = key.get(..end)
+            {
+                into.insert(name.to_owned());
             }
         }
     }

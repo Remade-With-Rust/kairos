@@ -1367,49 +1367,43 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "rusty_rtos_core"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e3998d3323106878db36fbc8b565cd8eb572609118fa9a04e3e14c23ff80d80"
-
-[[package]]
-name = "rusty_rtos_core"
-version = "0.2.3"
+version = "0.2.8"
 
 [[package]]
 name = "rusty_rtos_heap-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
 ]
 
 [[package]]
 name = "rusty_rtos_kernel-core"
-version = "0.3.0"
+version = "0.3.4"
 dependencies = [
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
 ]
 
 [[package]]
 name = "rusty_rtos_mqtt-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
 ]
 
 [[package]]
 name = "rusty_rtos_port-esp-radio"
-version = "0.3.0"
+version = "0.3.3"
 dependencies = [
  "esp-radio-rtos-driver",
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
  "rusty_rtos_port-xtensa",
 ]
 
 [[package]]
 name = "rusty_rtos_port-xtensa"
-version = "0.3.0"
+version = "0.3.3"
 dependencies = [
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
  "xtensa-lx 0.12.0",
  "xtensa-lx-rt",
 ]
@@ -1418,7 +1412,7 @@ dependencies = [
 name = "rusty_rtos_tcp-core"
 version = "0.1.0"
 dependencies = [
- "rusty_rtos_core 0.1.0",
+ "rusty_rtos_core",
  "smoltcp",
 ]
 
@@ -1758,7 +1752,7 @@ dependencies = [
  "esp-radio",
  "esp-radio-rtos-driver",
  "heapless 0.8.0",
- "rusty_rtos_core 0.2.3",
+ "rusty_rtos_core",
  "rusty_rtos_heap-core",
  "rusty_rtos_kernel-core",
  "rusty_rtos_mqtt-core",

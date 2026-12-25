@@ -1,6 +1,6 @@
 # The house-stack compile gate (umbrella docs/HOUSE-STACK.md): does each house
-# crate build `no_std` (+ alloc) on the Kairos targets, at the pin the house
-# names, under the Kairos deny policy? One member per crate so a failure names
+# crate build `no_std` (+ alloc) on the Kairos targets, at the version
+# `Cargo.lock` records, under the Kairos deny policy? One member per crate so a failure names
 # its crate. `host/` is a second workspace for the crates that only resolve on
 # a host (SpaceDB, FFAI, rusty_time, rusty_xml, rusty_erasure, rusty_zstd with
 # std). Run: see README.md.
@@ -14,14 +14,19 @@ rust-version = "1.85"
 publish = false
 
 [workspace.dependencies]
-rusty_zstd = { version = "=0.4.1", default-features = false, features = ["alloc"] }
-rusty_erasure-core = { version = "=0.4.5", default-features = false }
-rusty_time-core = { version = "=0.3.1", default-features = false }
-rusty_symbols = { version = "=0.1.0", default-features = false }
-thoth = { version = "0.3.0", git = "https://github.com/Remade-With-Rust/thoth", tag = "v0.3.0", default-features = false }
-serde_json = { package = "rusty_json_turbo", git = "https://github.com/Remade-With-Rust/rusty_json_turbo", branch = "master", default-features = false, features = ["alloc"] }
-rusty_xml = { version = "=0.8.3", default-features = false }
-rusty_alloc-api = { version = "=2.2.6", default-features = false }
+rusty_zstd = { version = "0.5.5", default-features = false, features = ["alloc"] }
+rusty_erasure-core = { version = "0.4.5", default-features = false }
+rusty_time-core = { version = "0.3.3", default-features = false }
+rusty_symbols = { version = "0.1.1", default-features = false }
+thoth = { version = "0.4.0", git = "https://github.com/Remade-With-Rust/thoth", tag = "v0.4.0", default-features = false }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+rusty_xml = { version = "0.11.3", default-features = false }
+rusty_alloc-api = { version = "2.8.0", default-features = false }
+
+# The house JSON fork, the way the house installs it. The tag is
+# `rusty_json_turbo-v<x.y.z>`, never `v1.0.<n>` (those are upstream serde_json).
+[patch.crates-io]
+serde_json = { git = "https://github.com/Remade-With-Rust/rusty_json_turbo", tag = "rusty_json_turbo-v0.3.3" }
 
 [profile.release]
 overflow-checks = true

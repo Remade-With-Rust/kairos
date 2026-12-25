@@ -181,10 +181,10 @@ fn parse_plan(path: &Path) -> Result<Plan> {
             phase = h.trim().to_owned();
             continue;
         }
-        if rows.is_empty() {
-            if let Some((k, v)) = meta_line(line) {
-                meta.entry(k).or_insert(v);
-            }
+        if rows.is_empty()
+            && let Some((k, v)) = meta_line(line)
+        {
+            meta.entry(k).or_insert(v);
         }
         if !in_checklist || !line.trim_start().starts_with('|') {
             continue;
@@ -471,10 +471,10 @@ fn render_block(
 }
 
 fn splice(readme: &str, block: &str) -> String {
-    if let (Some(start), Some(end)) = (readme.find(BEGIN), readme.find(END)) {
-        if end > start {
-            return format!("{}{block}{}", &readme[..start], &readme[end + END.len()..]);
-        }
+    if let (Some(start), Some(end)) = (readme.find(BEGIN), readme.find(END))
+        && end > start
+    {
+        return format!("{}{block}{}", &readme[..start], &readme[end + END.len()..]);
     }
     let body = readme.trim_end_matches('\n');
     if body.is_empty() {
@@ -546,10 +546,9 @@ fn discover(root: &Path, out: &mut Vec<(PathBuf, PathBuf)>) {
                 .parent()
                 .and_then(Path::file_name)
                 .is_some_and(|n| n == "docs")
+            && let Some(unit) = root.parent().and_then(Path::parent)
         {
-            if let Some(unit) = root.parent().and_then(Path::parent) {
-                out.push((path, unit.join("README.md")));
-            }
+            out.push((path, unit.join("README.md")));
         }
     }
     dirs.sort();

@@ -3,6 +3,34 @@
 version = 4
 
 [[package]]
+name = "castaway"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dec551ab6e7578819132c713a93c022a05d60159dc86e7a7050223577484c55a"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
+name = "cfg-if"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "compact_str"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "79fcda08c33bb58b97008b2cdada6622500e949e060f5913361763121abd2416"
+dependencies = [
+ "castaway",
+ "cfg-if",
+ "itoa",
+ "static_assertions",
+ "zmij",
+]
+
+[[package]]
 name = "gate-alloc"
 version = "0.0.0"
 dependencies = [
@@ -20,7 +48,7 @@ dependencies = [
 name = "gate-json"
 version = "0.0.0"
 dependencies = [
- "rusty_json_turbo",
+ "serde_json",
 ]
 
 [[package]]
@@ -95,10 +123,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "rusty_alloc"
-version = "2.2.6"
+name = "rustversion"
+version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "318c1ca44267aa30e631ed57f8c1db3e25991374bdadc35d97db11b65faba496"
+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "rusty_alloc"
+version = "2.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db5cff81a35e0067fb9a0814e5d0b06e3c85a00af0c9340d5db77b82df720597"
 dependencies = [
  "libc",
  "windows-sys",
@@ -106,9 +140,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_alloc-api"
-version = "2.2.6"
+version = "2.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "613568557b57208dff4fa2cdb1ada1bc98339d3cc3ab9533edd712c4946165b4"
+checksum = "152e4fbecf123b2274b8f77e7ec95b5dcfb09eea0285650bb5687183cc65f976"
 dependencies = [
  "rusty_alloc",
 ]
@@ -121,8 +155,8 @@ checksum = "e3aadd7ecd86aa69b7b5a2899797495a951c1a69335871d200aa1c7954d7c8a1"
 
 [[package]]
 name = "rusty_json_turbo"
-version = "0.3.0"
-source = "git+https://github.com/Remade-With-Rust/rusty_json_turbo?branch=master#3ef675c8f97f03c17a2b95b424be27d083808d25"
+version = "0.3.3"
+source = "git+https://github.com/Remade-With-Rust/rusty_json_turbo?tag=rusty_json_turbo-v0.3.3#e70de91736aedc232e4f2af5e0b943cfeb69d702"
 dependencies = [
  "itoa",
  "memchr",
@@ -133,22 +167,23 @@ dependencies = [
 
 [[package]]
 name = "rusty_symbols"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a9bb508b2555b865bf3d339e44dccf790ba09c54341f3c41058b57e61853e1d"
+checksum = "30f8c6f282541580d48f6c763cf435be54869796394f2aae4cb0d8cb20f1d981"
 
 [[package]]
 name = "rusty_time-core"
-version = "0.3.1"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44f9445bf24480eabedcbc777d8b3d8b4ca1d6c43df299d15d0e5c13fb8daa57"
+checksum = "3f68d362ac297c95be58100c1c600da73c013229e8328176e2bb0ee61a137bad"
 
 [[package]]
 name = "rusty_xml"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c384592269d72f310d69526cf931f6262cab5f0d7931d25e37dcf21ca21d81ab"
+checksum = "ecd8400aa3589b01cd92fef2c95776f22a005d482984ad991020e20a1d7c6886"
 dependencies = [
+ "rusty_xml-html",
  "rusty_xml-parser",
  "rusty_xml-reader",
  "rusty_xml-sax",
@@ -159,20 +194,40 @@ dependencies = [
 ]
 
 [[package]]
-name = "rusty_xml-parser"
-version = "0.8.3"
+name = "rusty_xml-core"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c94dca47309642938947586e2f3ce27009e43c698ed8910d6bdbab2cd20c682"
+checksum = "ac2e3a421c75045f298e811834f57006ce72259842f2cab5c651fd55c625b17f"
 dependencies = [
+ "rusty_xml-tree",
+]
+
+[[package]]
+name = "rusty_xml-html"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f0e8e1e285809d71ff74bac527a9bbd87ad4cd507f4ff5fd1d1a966d49f4b73"
+dependencies = [
+ "rusty_xml-core",
+ "rusty_xml-tree",
+]
+
+[[package]]
+name = "rusty_xml-parser"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8a20bd7535853e1a4ba73780fa9c8290696664b3d2b2cbd18f5c7695f39aed7"
+dependencies = [
+ "rusty_xml-core",
  "rusty_xml-sax",
  "rusty_xml-tree",
 ]
 
 [[package]]
 name = "rusty_xml-reader"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2ea9d9f1d0c1239e99b32febf97e6c26d6ec91f348629f9d1c8b3db29885f09"
+checksum = "2047baea8bffe5c0e2598f5ca1ee80b4a784b593bd154a90d1824d99129ba565"
 dependencies = [
  "rusty_xml-parser",
  "rusty_xml-tree",
@@ -180,21 +235,24 @@ dependencies = [
 
 [[package]]
 name = "rusty_xml-sax"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7076815053bddd5ac7fd18d546bf20cc38ab433e1023faa02efe8c0035f985f"
+checksum = "39f288c71520a8d9847e897494b3765ab66255af550ce896520750378e2d4b1f"
 
 [[package]]
 name = "rusty_xml-tree"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba5e273886c1128a4ac2c5feb150700b1268cbebfd4043642471f7782852af5b"
+checksum = "101ce44376b1c85de7456a6872cb1f9645fa320e25557efcb5a8a7de57ab18ff"
+dependencies = [
+ "compact_str",
+]
 
 [[package]]
 name = "rusty_xml-valid"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6901f044f95b7aead412dadd0034d4ff7cd1ba26d90e15a9617585010b54dc12"
+checksum = "c3ef07ec5eef7188890fe4419b1088cb4f82b266d9bfbccbeb76ed9986c7ef69"
 dependencies = [
  "rusty_xml-parser",
  "rusty_xml-tree",
@@ -203,27 +261,27 @@ dependencies = [
 
 [[package]]
 name = "rusty_xml-writer"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "722b5500ba394973f448a23888be42205191ea20a775ae8b708dc2b0b0581675"
+checksum = "978bf7332f63639e579713b73471437b00e39ac4ebb0535f321e6d08acd57a8f"
 dependencies = [
  "rusty_xml-tree",
 ]
 
 [[package]]
 name = "rusty_xml-xpath"
-version = "0.8.3"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66441829aa865648903c098c2baa7fb1df43e8b29aa9bff1ad0fb076fbbe6360"
+checksum = "68b65b1985aca80ef3bb1232348ee310560070d55777dd66a8254019f97bbcc6"
 dependencies = [
  "rusty_xml-tree",
 ]
 
 [[package]]
 name = "rusty_zstd"
-version = "0.4.1"
+version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "145055be9e2940b6b6ad3e5d5bcb09083db51f0112837a89658fd44ca2bf0c40"
+checksum = "0f743ce79bda6a8821a618eac3cdf178e94d67faf053bf7cf80af76c7b80bda9"
 
 [[package]]
 name = "serde"
@@ -255,6 +313,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_json"
+version = "1.0.151"
+source = "git+https://github.com/Remade-With-Rust/rusty_json_turbo?tag=rusty_json_turbo-v0.3.3#e70de91736aedc232e4f2af5e0b943cfeb69d702"
+dependencies = [
+ "rusty_json_turbo",
+]
+
+[[package]]
+name = "static_assertions"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+
+[[package]]
 name = "syn"
 version = "3.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -267,8 +339,8 @@ dependencies = [
 
 [[package]]
 name = "thoth"
-version = "0.3.0"
-source = "git+https://github.com/Remade-With-Rust/thoth?tag=v0.3.0#f9c33cb9c4e4ae568016499ebb4657c1fbaa2e05"
+version = "0.4.0"
+source = "git+https://github.com/Remade-With-Rust/thoth?tag=v0.4.0#88ce80634e2f50e05473bbb0066aeb8a7b27af6f"
 
 [[package]]
 name = "unicode-ident"
@@ -278,83 +350,18 @@ checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
 
 [[package]]
 name = "windows-link"
-version = "0.2.1"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
 
 [[package]]
 name = "windows-sys"
-version = "0.60.2"
+version = "0.101.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
-dependencies = [
- "windows-targets",
-]
-
-[[package]]
-name = "windows-targets"
-version = "0.53.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+checksum = "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
 dependencies = [
  "windows-link",
- "windows_aarch64_gnullvm",
- "windows_aarch64_msvc",
- "windows_i686_gnu",
- "windows_i686_gnullvm",
- "windows_i686_msvc",
- "windows_x86_64_gnu",
- "windows_x86_64_gnullvm",
- "windows_x86_64_msvc",
 ]
-
-[[package]]
-name = "windows_aarch64_gnullvm"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
-
-[[package]]
-name = "windows_aarch64_msvc"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
-
-[[package]]
-name = "windows_i686_gnu"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
-
-[[package]]
-name = "windows_i686_gnullvm"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
-
-[[package]]
-name = "windows_i686_msvc"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
-
-[[package]]
-name = "windows_x86_64_gnu"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
-
-[[package]]
-name = "windows_x86_64_gnullvm"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
-
-[[package]]
-name = "windows_x86_64_msvc"
-version = "0.53.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
 
 [[package]]
 name = "zmij"
