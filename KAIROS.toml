@@ -201,3 +201,15 @@ no_std_crates = ["rusty_rtos_tcp-core"]
 targets = ["thumbv7em-none-eabihf", "thumbv8m.main-none-eabihf", "riscv32imac-unknown-none-elf", "riscv32imafc-unknown-none-elf"]
 uses = ["rusty_rtos_core"]
 plan = "docs/plans/rusty_rtos_tcp.md"
+
+[[package]]
+name = "rusty_rtos_control"
+kind = "function"
+status = "C0 laws, host only"
+visibility = "private"
+description = "Motor control laws for Kairos: field-oriented current, speed and position loops, space-vector PWM, exact rate dividers and execution budgets. no_std, no allocator, forbid(unsafe)."
+crates = ["rusty_rtos_control", "rusty_rtos_control-core"]
+no_std_crates = ["rusty_rtos_control-core"]
+targets = ["thumbv7em-none-eabihf", "thumbv8m.main-none-eabihf", "riscv32imac-unknown-none-elf", "riscv32imafc-unknown-none-elf"]
+uses = ["rusty_rtos_core"]
+plan = "docs/plans/rusty_rtos_control.md"
