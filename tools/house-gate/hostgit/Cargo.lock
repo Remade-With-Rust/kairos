@@ -3,12 +3,6 @@
 version = 4
 
 [[package]]
-name = "adler2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
-
-[[package]]
 name = "aead"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -169,10 +163,7 @@ dependencies = [
  "anyhow",
  "arg_enum_proc_macro",
  "arrayvec",
- "cc",
- "libc",
  "log",
- "nasm-rs",
  "num-rational",
  "num-traits",
  "pastey",
@@ -603,15 +594,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fdeflate"
-version = "0.3.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
-dependencies = [
- "simd-adler32",
-]
-
-[[package]]
 name = "ff"
 version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -632,17 +614,6 @@ name = "find-msvc-tools"
 version = "0.1.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d"
-
-[[package]]
-name = "flate2"
-version = "1.1.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
-dependencies = [
- "crc32fast",
- "miniz_oxide 0.9.1",
- "zlib-rs",
-]
 
 [[package]]
 name = "gate-hostgit"
@@ -969,17 +940,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "lewton"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "777b48df9aaab155475a83a7df3070395ea1ac6902f5cd062b8f2b028075c030"
-dependencies = [
- "byteorder",
- "ogg",
- "tinyvec",
-]
-
-[[package]]
 name = "libc"
 version = "0.2.189"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1031,36 +991,6 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "miniz_oxide"
-version = "0.8.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316"
-dependencies = [
- "adler2",
- "simd-adler32",
-]
-
-[[package]]
-name = "miniz_oxide"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
-dependencies = [
- "adler2",
- "simd-adler32",
-]
-
-[[package]]
-name = "nasm-rs"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "706bf8a5e8c8ddb99128c3291d31bd21f4bcde17f0f4c20ec678d85c74faa149"
-dependencies = [
- "jobserver",
- "log",
-]
 
 [[package]]
 name = "new_debug_unreachable"
@@ -1167,15 +1097,6 @@ checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
  "libm",
-]
-
-[[package]]
-name = "ogg"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6951b4e8bf21c8193da321bcce9c9dd2e13c858fe078bf9054a288b419ae5d6e"
-dependencies = [
- "byteorder",
 ]
 
 [[package]]
@@ -1502,13 +1423,16 @@ dependencies = [
 
 [[package]]
 name = "remade-ffmpeg"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cff9abf96c7ce272c7b713543bb22869129470a977a428e5ad63ad947d6845ec"
 dependencies = [
  "rff-codec",
  "rff-codec-aac",
+ "rff-codec-alac",
  "rff-codec-av2",
  "rff-codec-avif",
+ "rff-codec-exr",
  "rff-codec-flac",
  "rff-codec-gif",
  "rff-codec-h264",
@@ -1526,13 +1450,17 @@ dependencies = [
  "rff-core",
  "rff-filter",
  "rff-format",
+ "rff-format-aiff",
  "rff-format-ass",
  "rff-format-av2f",
  "rff-format-avi",
  "rff-format-avif",
+ "rff-format-caf",
+ "rff-format-exr",
  "rff-format-flac",
  "rff-format-flv",
  "rff-format-gif",
+ "rff-format-heif",
  "rff-format-hls",
  "rff-format-ivf",
  "rff-format-jpeg",
@@ -1567,16 +1495,18 @@ dependencies = [
 
 [[package]]
 name = "rff-codec"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87482f8242830ca5f5c4b6db6d96f9eba7c2ac71c9baacc9174df7e0e6816bd9"
 dependencies = [
  "rff-core",
 ]
 
 [[package]]
 name = "rff-codec-aac"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "1.1.43"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6307d85d8fb7e7597de60b5ed547a10283c4cb4857ef2d82089b79990c053441"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1584,9 +1514,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "rff-codec-alac"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59e11fe40b9974891616f57c063ca1e3d53493e630c58f89837533dc989295e8"
+dependencies = [
+ "rff-codec",
+ "rff-core",
+]
+
+[[package]]
 name = "rff-codec-av2"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5eb05f4225aff56b51fdcc01e64a4879f704ab5f39846ec1eff1f940bae3f87c"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1595,8 +1536,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-avif"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1fa0185d4613f551da45e140d6f8988dbb56d4f58f2ad32ae88be6a0bc4fa6d"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1605,9 +1547,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "rff-codec-exr"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1cd77bbdc4676f696c03b73092fded95830943df42280cbd1ee27573b4c386a0"
+dependencies = [
+ "rff-codec",
+ "rff-core",
+ "rusty_exr",
+]
+
+[[package]]
 name = "rff-codec-flac"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d6261f7958544c0522b6668c8203672fb02ed3e62e9fd6a8968bd12e23d836bf"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1616,8 +1570,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-gif"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cadd1a09d177df70c7d3ff4aa7180a01bfe9fcc51af47260d1d97807307ad7f"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1626,8 +1581,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-h264"
-version = "0.2.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.3.39"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a29a2c3b242d48750099f0a0eb7d8684a23be07952300d2f4402cc507e7c37a7"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1636,8 +1592,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-hevc"
-version = "0.1.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.2.40"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e547426e40e2e9589ebdf15ebd8301dba97cf17a8450b32d846cf6c1c9c2260f"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1646,8 +1603,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-jpeg"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "285a8047acacc1488b7421f885aa742ca01e8da6548449ae2dc90ed721b131de"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1656,8 +1614,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-jxl"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ca001d6f744ae648b3944faf03206f4d2ecc7f79113a500d6fa3578bf430eea"
 dependencies = [
  "jxl-oxide",
  "rff-codec",
@@ -1666,8 +1625,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-mp3"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "1.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe8d09cb5253219b0bb5d672b549dccf19e3b14de1b1be349999934242453284"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1676,8 +1636,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-opus"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.3.39"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "728eab723c291f986588750ca254385eb0fedfa5b70726e5e9fa37f004dc6a65"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1686,8 +1647,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-pcm"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "527c4dca12ede09eac1a460573917f0df557af4203ad4c447922e22c6cc77ab8"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1695,8 +1657,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-png"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "76fbf3bce42a7ba9e03c068f6dea42ae4cef81d101e8383af5b033786487c401"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1705,8 +1668,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-rawvideo"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "862d55589d5dbe0f7494c546c5f5a062b298431dfcd26f2c30b3f938fa68faf7"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1714,10 +1678,10 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-vorbis"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fdefe648f61b1a5355b9df764c1221a8d096f6f688b906f2206b76efaadeff7f"
 dependencies = [
- "lewton",
  "rff-codec",
  "rff-core",
  "rusty_vorbis",
@@ -1725,8 +1689,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-vp9"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "22c09441ae96baa7de267e4a0d725526f730b8a3d711da006ee8ce4e15456494"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1735,8 +1700,9 @@ dependencies = [
 
 [[package]]
 name = "rff-codec-webp"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.2.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "504c24b6d7d81a03059b226d3b75847026d7f7610ee2488d9df45dd6da243aa6"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -1745,32 +1711,46 @@ dependencies = [
 
 [[package]]
 name = "rff-core"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72d2a254ce79fbcf0863bd47844c7084d3a98895970a441a2228c12ccaa780c4"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "rff-filter"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b975b9e2a4ed062aad4de1b64d7b6dfac1b338381856cf8e213c5a534f0f620"
 dependencies = [
  "rff-core",
 ]
 
 [[package]]
 name = "rff-format"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4449cda71095b162f30b87fe94492ff31e48ec12d9e39e64b1091c49a1db3651"
 dependencies = [
  "rff-core",
 ]
 
 [[package]]
+name = "rff-format-aiff"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c61e58e3f9e216bbb4ad83de5356357fe5356320d49c84b61848e1543122887"
+dependencies = [
+ "rff-core",
+ "rff-format",
+]
+
+[[package]]
 name = "rff-format-ass"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ca76e70e975ec74e48d7e287ad5bd332b927651534e35e2f836d9b18b9dda1de"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1779,8 +1759,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-av2f"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9939af3f3bb5aa916ef9501afcb1007f5c81b0d6bd0e623a6aa3c5aeb875b6a0"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1789,8 +1770,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-avi"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8394dd735afc90d3924c1d1fbb7bb2349c04e9b03d561ebee59bdbaccb802be1"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1798,17 +1780,40 @@ dependencies = [
 
 [[package]]
 name = "rff-format-avif"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "54351f067d94a07574185dde1053b8124af6f38adabdc66756124e99d03ebef1"
 dependencies = [
  "rff-core",
  "rff-format",
 ]
 
 [[package]]
+name = "rff-format-caf"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bec704b3142bab09e6dd25cce96d33ba100eefc433f6f36d3b4a5f9ac40acff"
+dependencies = [
+ "rff-core",
+ "rff-format",
+]
+
+[[package]]
+name = "rff-format-exr"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "797aff71cae7199b44a8720312159a999300622cf08803db338674d60e5bb12b"
+dependencies = [
+ "rff-core",
+ "rff-format",
+ "rusty_exr",
+]
+
+[[package]]
 name = "rff-format-flac"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5f82f79fb6715b3cb9953b6112e3e3b696e0638274eee298e788a9eb67076a91"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1816,8 +1821,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-flv"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c370f5c4681bbae6909a39c6340667440debf902c42494e38454749ea7ae4c2"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1825,17 +1831,30 @@ dependencies = [
 
 [[package]]
 name = "rff-format-gif"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "426277b7b4d32b79497c2238db0c82bd38e81a9567c05875b5c65274c6221994"
 dependencies = [
  "rff-core",
  "rff-format",
 ]
 
 [[package]]
+name = "rff-format-heif"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d7c9144a01958d1ddf7b5e84fd3c953dbd9db67930e380a020673b6eeed80cc"
+dependencies = [
+ "rff-core",
+ "rff-format",
+ "rusty_h265",
+]
+
+[[package]]
 name = "rff-format-hls"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a5f1712775ccc36c71eba7755e720514d01b885289ec964d0e6c1b8740307e2c"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1845,8 +1864,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-ivf"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb7a4ce19820d0a94182a21297706e06488c247a910e3018db52e545d2cd81ad"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1854,8 +1874,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-jpeg"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "49e637c4670875c4d59bf12bd8314fc6316c65038965d27ea6dcbf99c34e879c"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1863,8 +1884,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-jxl"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "383a9a4ca97b8041ddee7332cb3d2a54e742922a76ac7b0ffbe1592c79d7a349"
 dependencies = [
  "jxl-oxide",
  "rff-core",
@@ -1873,8 +1895,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-mjpeg"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ccfe069cadccc5a9c0454be9a22813f94894d5975f004d05a92e7a48e94a0094"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1882,18 +1905,21 @@ dependencies = [
 
 [[package]]
 name = "rff-format-mkv"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5eb46a992214ab81de1593a3ae21c7dbeda8deac8de93cf43006f9f287b6a4d2"
 dependencies = [
  "rff-core",
  "rff-format",
  "rff-subtitle",
+ "rusty_zlib",
 ]
 
 [[package]]
 name = "rff-format-mp3"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d1b1a3bba45c8733fa4220d58df806ee4490ec617c1ec4374af1d3b4cdb5eb66"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1901,8 +1927,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-mp4"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2e1f1b0bb2db3723f395fe25ef9323fb64a10e19c061064ffeb797a8dbcde695"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1910,8 +1937,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-ogg"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e2ad631d457f9d4c9894f8e0516b65e39a49ff37f00516ef275abc79c439c45"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1919,8 +1947,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-png"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e4ddecb1c852b6751869d3b9985063e8cde474631e8f14f05fbd271f11fc9461"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1929,8 +1958,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-rtp"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2949c6a29e2b5fbdded2d6334bf9ee5733b567791c0cfdbf20258eae559b3df"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1940,8 +1970,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-srt"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c64204bbd545b7efa3986fb812c6df429b0da5602afc9ff864c19f42babe2db"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1950,8 +1981,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-ts"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3d6a4cb959f6249d38a91870a623785a993898cb77790a5cc642a8b8f2a25414"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1959,8 +1991,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-wav"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00648428d6d878dedc564b425a6d9325084f8864e1baa9d86181f728a8365ccc"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1968,8 +2001,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-webp"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.2.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98d00c0213c70ee68d7fe2296b5d37909c2bdc642e7aaa309ec6bfbba475016e"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1978,8 +2012,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-webvtt"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "54e80502837abf235803c58827ae4ae28cb9254427025c813dfddb1868172e5a"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1988,8 +2023,9 @@ dependencies = [
 
 [[package]]
 name = "rff-format-y4m"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "444771a96a19a044878bfed7a46cbe76d0bbc16a7e30cfec50666ac416ebf0e7"
 dependencies = [
  "rff-core",
  "rff-format",
@@ -1997,8 +2033,9 @@ dependencies = [
 
 [[package]]
 name = "rff-io"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6506562fd976960aae1f2119aab5649a6caf5af895a8a965c0dd29b96b16f286"
 dependencies = [
  "rff-core",
  "rustls",
@@ -2008,18 +2045,21 @@ dependencies = [
 
 [[package]]
 name = "rff-resample"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c75d5bf70a258f25e1f5e74ba7ed98a3e0e7f19036db80ea4f81469ba076403"
 
 [[package]]
 name = "rff-subtitle"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.9.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b5a830395051629d982a11809ee358afe72c5a15c2f2e6ac2b6f94f1678c49e8"
 
 [[package]]
 name = "rff-targets"
-version = "0.2.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.2.43"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "658164052a01ab8993f1f9c9519af857a48368d84db5e727767d36ffdee587a8"
 dependencies = [
  "rff-codec",
  "rff-core",
@@ -2176,20 +2216,21 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "rusty-opus"
-version = "0.9.1"
+version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa2cbb720cf9bed36712efbae9ffc89d8977bf51b05687b792c1f98a33add8e2"
+checksum = "17c21419cfe99ac0af2f70e7b766530676e82a483240d112d2bf2062e7c4d298"
 
 [[package]]
 name = "rusty_aac"
-version = "0.5.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "2.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad17919c00d7ccf33302170fb417709c4090fd76d4c9e842a94043ca371aa33e"
 
 [[package]]
 name = "rusty_av1d"
-version = "1.2.0"
+version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28505cb7e90ca07a4e2b91784cef217035937c833248191d95230b7f02423cd9"
+checksum = "9af56536f07b275509d08654be29737c2b4f911cf74dbaa35d68b662fe15b35f"
 dependencies = [
  "assert_matches",
  "atomig",
@@ -2197,7 +2238,6 @@ dependencies = [
  "bitflags 2.13.1",
  "cc",
  "cfg-if",
- "nasm-rs",
  "parking_lot",
  "paste",
  "raw-cpuid",
@@ -2209,9 +2249,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_av1e"
-version = "0.8.0"
+version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "488d88f72f01647594311123cc1356953876237d06ec5354c7b004de450b9a40"
+checksum = "816fcdd6d806b704e4873ca594fc039c2160ae2f9865c360f54a9e089669c39e"
 dependencies = [
  "aligned-vec",
  "arbitrary",
@@ -2221,7 +2261,6 @@ dependencies = [
  "av1-grain",
  "bitstream-io",
  "built",
- "cc",
  "cfg-if",
  "interpolate_name",
  "itertools",
@@ -2229,7 +2268,6 @@ dependencies = [
  "libfuzzer-sys",
  "log",
  "maybe-rayon",
- "nasm-rs",
  "new_debug_unreachable",
  "noop_proc_macro",
  "num-derive",
@@ -2245,9 +2283,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_av2d"
-version = "0.2.10"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b6168b07ce28461b9c447ff87f410c6c75379047c229cafba34afe1ca3b2a05"
+checksum = "4d482aa78eaff99d341e4fe20c1cd6279ba515c3303ae218dc153075a71d1897"
 dependencies = [
  "assert_matches",
  "atomig",
@@ -2266,28 +2304,39 @@ dependencies = [
 
 [[package]]
 name = "rusty_av2f"
-version = "0.2.2"
+version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff7644690660b75571cb0865b7604fb82a8d50ad0efe1f95ce55330735f7218b"
+checksum = "0c41a66390f96c0ee0bc0ee83a2bbef7990fd3144cb9d0e56f60396ac5f7fae7"
+
+[[package]]
+name = "rusty_exr"
+version = "0.2.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d34a8434eecaf9c8f439965787a6c8b8db9819fe185cd1d832ae90252bf65981"
+dependencies = [
+ "rusty_zlib",
+]
 
 [[package]]
 name = "rusty_flac"
-version = "0.1.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bf7cdfa90826e4afc18cf8a3fc8c48c7fdc570e6e2c2fa461d16c3f3d1802563"
 
 [[package]]
 name = "rusty_gif"
-version = "0.1.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b49bf1fd4ce01cfaaaf079864bc3d2ea7f0459273d8012baf5601cbc8bd1df1e"
 dependencies = [
  "weezl",
 ]
 
 [[package]]
 name = "rusty_h264"
-version = "0.14.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dbb2ab8d07183ba1d866da7406389d1cd1a0bfc4e3aaf233b6898999b22674c6"
+checksum = "4ef074c5754773a86c4e749b6ee5149e337c06797a087d5d47aea97701482f9c"
 dependencies = [
  "rusty_h264-common",
  "rusty_h264-decoder",
@@ -2296,9 +2345,9 @@ dependencies = [
 
 [[package]]
 name = "rusty_h264-common"
-version = "0.14.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac00c7ea77d77ebdb9e6c546954d058e5c55d3fca07adc7994136628c217919"
+checksum = "ebddfa2476fec476ab121ca86f91ccef53b5468c87240334dba50fb9336d6f11"
 dependencies = [
  "bytemuck",
  "once_cell",
@@ -2308,77 +2357,88 @@ dependencies = [
 
 [[package]]
 name = "rusty_h264-decoder"
-version = "0.14.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa508f74bc21a256f48625a5fa25cd678ec3a4382e0af7b65a7c7a25cb47fd8f"
+checksum = "06cbe74e470565903843c02b80c414b659ce6cf2cf780a9f17989756d695684d"
 dependencies = [
  "rusty_h264-common",
 ]
 
 [[package]]
 name = "rusty_h264-encoder"
-version = "0.14.0"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08396baa00207203cdb68e78b59eff9b10ad3895b505a12338667fdea3205da4"
+checksum = "8624804c35dfd5e832a16fb68bde3794d2e21d92d22d4820f6d3d7c7daddb747"
 dependencies = [
  "rusty_h264-common",
 ]
 
 [[package]]
 name = "rusty_h265"
-version = "0.1.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f93a33b6d968f1e54c2ff333ce6566a6805f3220253e2e1b7218cf244340d38e"
 dependencies = [
  "rusty_h265-accel",
 ]
 
 [[package]]
 name = "rusty_h265-accel"
-version = "0.1.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "679f76f8d37b64e49d9820245aea31d83d76ddf5e58487b026174066c105ff3b"
 
 [[package]]
 name = "rusty_jpeg"
-version = "0.4.1"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04b834f51d522e52dc7ad26fd6e157865f565eaf7f224a7a1a6d75ca617dd793"
+checksum = "e892a21baa9df0b933988425a2dab75824ae9add63906fca2eb739318956e3f5"
 
 [[package]]
 name = "rusty_mp3"
-version = "0.7.0"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "1.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ad4bac13cf26ab36a6149efe2534f8e11c947b36334eb295cd6171127712d91"
 
 [[package]]
 name = "rusty_png"
-version = "0.3.2"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.3.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db9ae99a0a1f00821aeab8944f414fc2b0096ea508195a983dc87728a05257c6"
 dependencies = [
  "bitflags 1.3.2",
  "crc32fast",
- "fdeflate",
- "flate2",
- "miniz_oxide 0.8.9",
+ "rusty_zlib",
  "simd-adler32",
 ]
 
 [[package]]
 name = "rusty_vorbis"
-version = "0.1.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "af3ee5c30215b1927391f20706fa0840de3e04985cb47672e6b543794d963e95"
 
 [[package]]
 name = "rusty_vp9"
-version = "0.1.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "52f64f82e090a420b06896bfaa6f7539c3477668d05eb13c7d2e86f1e49cff6d"
 
 [[package]]
 name = "rusty_webp"
-version = "0.1.1"
-source = "git+https://github.com/Remade-With-Rust/remade_ffmpeg_rs#45d7d587b7e2a5d77f81fb050bf0c2b62c8f681a"
+version = "0.5.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1027eee727923351522a61ecfe97ec1c1c290ee84814d724ec826461d048a214"
 dependencies = [
  "byteorder-lite",
  "quick-error",
 ]
+
+[[package]]
+name = "rusty_zlib"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8c306084707f5484ea55d9265e756c69e998acff5fe8b55816a2c6404ecffe6"
 
 [[package]]
 name = "safe_arch"
@@ -2621,21 +2681,6 @@ dependencies = [
  "quote",
  "syn 3.0.5",
 ]
-
-[[package]]
-name = "tinyvec"
-version = "1.13.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4cf0ded5c4e56918d8f8a339e1bb67d038d3bc6d144ac407904015ba2e4cde9b"
-dependencies = [
- "tinyvec_macros",
-]
-
-[[package]]
-name = "tinyvec_macros"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
 
 [[package]]
 name = "to_method"
@@ -2954,9 +2999,3 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
-
-[[package]]
-name = "zlib-rs"
-version = "0.6.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34b31d188d9d685a4f9c7b46d6e36631b07058d2cfe190267adce54dc230bf12"

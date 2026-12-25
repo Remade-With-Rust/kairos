@@ -7,7 +7,8 @@ members = ["crates/*"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+# rusty_alloc needs 1.88, and this workspace links it.
+rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 authors = ["Remade With Rust"]
 publish = false
@@ -33,16 +34,22 @@ toml = "0.9"
 # `thoth` is an unrelated GraphQL crate. `default-features = false` because
 # the binary installs the allocator itself through the seam below (thoth's
 # default would pull rusty_alloc-api 1.1.6 into a library).
-thoth = { version = "0.3.0", git = "https://github.com/Remade-With-Rust/thoth", tag = "v0.3.0", default-features = false }
-# The house JSON layer: serde_json forked and made fast; the library keeps
-# the name `serde_json`, so this is the whole migration. By git until it is
-# on crates.io. `status --json` is its consumer.
-serde_json = { package = "rusty_json_turbo", git = "https://github.com/Remade-With-Rust/rusty_json_turbo", branch = "master", default-features = false, features = ["std"] }
+thoth = { version = "0.4.0", git = "https://github.com/Remade-With-Rust/thoth", tag = "v0.4.0", default-features = false }
+# JSON is the house fork, whole-graph, through the [patch] at the end of this
+# file: a renamed dependency would convert only the calls made here.
+# `status --json` is its consumer.
+serde_json = { version = "1", default-features = false, features = ["std"] }
 # The house compressor: a stored oracle trace is one zstd frame
 # (`oracle/traces/<scenario>.trace.zst`), round-tripped before it is kept.
-rusty_zstd = "=0.4.1"
-# The allocator, pinned EXACTLY in the seam crate and nowhere else.
-rusty_alloc-api = { version = "=2.2.6", default-features = false }
+rusty_zstd = "0.5.5"
+# The allocator, named by the seam crate and nowhere else. `Cargo.lock` is the
+# exact record.
+rusty_alloc-api = { version = "2.8.0", default-features = false }
+
+# The tag is `rusty_json_turbo-v<x.y.z>`, never `v1.0.<n>`: those are upstream
+# serde_json, mirrored in the same repository.
+[patch.crates-io]
+serde_json = { git = "https://github.com/Remade-With-Rust/rusty_json_turbo", tag = "rusty_json_turbo-v0.3.3" }
 
 [profile.release]
 overflow-checks = true

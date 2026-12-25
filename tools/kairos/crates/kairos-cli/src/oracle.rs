@@ -445,10 +445,10 @@ fn fetch(root: &Path, args: &[String]) -> Result<()> {
     if all || one.is_some() {
         let mut matched = 0usize;
         for library in &LIBRARIES {
-            if let Some(ref name) = one {
-                if name != library.name {
-                    continue;
-                }
+            if let Some(ref name) = one
+                && name != library.name
+            {
+                continue;
             }
             matched = matched.saturating_add(1);
             fetch_library(root, library)?;

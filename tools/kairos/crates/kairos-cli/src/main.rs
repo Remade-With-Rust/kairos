@@ -1251,10 +1251,8 @@ fn check(root: &Path, manifest: &Manifest, args: &[String]) -> Result<()> {
                 package.name
             ));
         }
-        if with_fmt {
-            if let Err(e) = run(false, &dir, "cargo", &["fmt", "--all", "--check"]) {
-                failures.push(format!("{}: fmt: {e}", package.name));
-            }
+        if with_fmt && let Err(e) = run(false, &dir, "cargo", &["fmt", "--all", "--check"]) {
+            failures.push(format!("{}: fmt: {e}", package.name));
         }
         if let Err(e) = run(false, &dir, "cargo", &["check", "--workspace"]) {
             failures.push(format!("{}: host workspace: {e}", package.name));
@@ -1272,15 +1270,11 @@ fn check(root: &Path, manifest: &Manifest, args: &[String]) -> Result<()> {
                 failures.push(format!("{}: clippy: {e}", package.name));
             }
         }
-        if with_tests {
-            if let Err(e) = run(false, &dir, "cargo", &["test", "--workspace"]) {
-                failures.push(format!("{}: tests: {e}", package.name));
-            }
+        if with_tests && let Err(e) = run(false, &dir, "cargo", &["test", "--workspace"]) {
+            failures.push(format!("{}: tests: {e}", package.name));
         }
-        if with_deny {
-            if let Err(e) = run(false, &dir, "cargo", &["deny", "check"]) {
-                failures.push(format!("{}: deny: {e}", package.name));
-            }
+        if with_deny && let Err(e) = run(false, &dir, "cargo", &["deny", "check"]) {
+            failures.push(format!("{}: deny: {e}", package.name));
         }
         if with_harden {
             let plan = dir.join("docs").join("plans").join(harden::PLAN_NAME);

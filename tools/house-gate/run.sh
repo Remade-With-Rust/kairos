@@ -93,13 +93,14 @@ else
         note "host" "cargo check" "FAIL"
         fails=$((fails + 1))
     fi
-    # `host` carries three `unmaintained` advisories from spacedb-sdk and
-    # ffai-core. None is a vulnerability and none is in a bare-metal graph,
-    # so it is reported and does not fail the gate -- see docs/HOUSE-STACK.md.
+    # `host` carries advisories from spacedb-sdk and ffai-core, and since
+    # 2026-12-24 nine are vulnerabilities (`zip`, `crypto-bigint`). None is in
+    # a bare-metal graph and nothing Kairos ships links them, so they are
+    # reported and do not fail the gate -- see docs/HOUSE-STACK.md.
     if (cd host && cargo deny check advisories >/dev/null 2>&1); then
         note "host" "deny advisories" "OK"
     else
-        note "host" "deny advisories" "advisories present (known, host-only)"
+        note "host" "deny advisories" "ADVISORIES, incl. vulnerabilities (host-only; see README)"
     fi
     if (cd hostgit && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo check -q >/dev/null 2>&1); then
         note "hostgit" "cargo check" "OK"
