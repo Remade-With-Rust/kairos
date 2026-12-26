@@ -198,7 +198,7 @@ GitHub before it. They are counts, not times, and nothing in this table was run 
 
 | | what was counted | instructions |
 |---|---|---:|
-| `rusty_rtos_kernel` + `_core` | 34 rows: tasks, notifications, streams, event groups, timers, two cores | **-8.5%**, no row up |
+| `rusty_rtos_kernel` + `_core` | 34 rows: tasks, notifications, streams, event groups, timers, two cores | **-8.4%**, no row up |
 | `rusty_rtos_demo` | 64 rows of the conformance corpus, traces unchanged | **-19.4%** |
 | `rusty_rtos_heap` | heap_4, allocate and free a pair | **-58.9%** |
 | `rusty_rtos_json` | the first 20 rows: validate, search, iterate | **-32.7%** |
@@ -215,8 +215,9 @@ where it was. Each package's `docs/LEDGER.md` lists every row, both ways.
 
 The same work fixed defects. Among them: FPU state leaking between Cortex-M
 tasks on hard-float targets, writes lost just before a RISC-V switch request, a
-corrupt heap free list walked for ever, and the kernel hang the nightly fuzz job
-had been finding.
+corrupt heap free list walked for ever, the kernel hang the nightly fuzz job had
+been finding, and interrupts left off for good when a task was deleted before
+its own creation had finished.
 
 **On two cores** there is no C arm for cost yet, only agreement (nine
 scenarios trace-identical to FreeRTOS's SMP kernel). Kernel 0.3.2 cut the
