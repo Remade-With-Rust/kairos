@@ -37,6 +37,7 @@ are, what is finished, what remains. Everything below summarises it.
 | [`rusty_rtos_mqtt`](https://github.com/Remade-With-Rust/rusty_rtos_mqtt) | 1 · function | coreMQTT | **complete** — **218 of 218 functions**, 100 % |
 | [`rusty_rtos_demo`](https://github.com/Remade-With-Rust/rusty_rtos_demo) | 2 · process | `Demo/Common/Minimal` — the conformance corpus | **K6 passed** — 25/25 unmodified C demo files, QEMU M3 and host |
 | [`rusty_rtos-capi`](https://github.com/Remade-With-Rust/rusty_rtos-capi) | 2 · process | the C ABI: `xTaskCreate` and friends as `extern "C"` | **K6 passed** — both halves, two ports, three platforms |
+| [`rusty_rtos_control`](https://github.com/Remade-With-Rust/rusty_rtos_control) | 1 · function | motor control laws: current, speed and position loops, space-vector PWM | host only, not on crates.io |
 | `rusty_rtos_{tcp, http, pkcs11, cellular, fat, posix, cli, mpu}` | 1 | the rest of the LTS and the Labs | planned (K7, K9) |
 
 Every package has the same shape: a `no_std` (+ `alloc`), `forbid(unsafe)`
@@ -153,6 +154,10 @@ against the C kernel, in [`docs/API-COVERAGE.md`](docs/API-COVERAGE.md):
 Measured at kernel `2416bd8f3b20` and demo `d945eb1eab0e`; CI's `census.py --check` fails once either moves, until the census is measured again.
 <!-- API-CENSUS:END -->
 
+The table above was measured before the December 2026 changes to the kernel and
+the demo. Its CI check is red until the coverage and the mutation survey are
+taken again.
+
 | Milestone | |
 |---|---|
 | **K0 family** | passed |
@@ -182,6 +187,37 @@ Thirteen rows have a C arm: ten win or match, and three are against us — the
 preemptive switch, scheduler selection (which is half of it) and flash. The full
 scorecard, with each one's measured floor and what it buys, is
 [`docs/plans/freertos-scorecard.md`](docs/plans/freertos-scorecard.md).
+
+This table was measured before the December 2026 changes below, and has not been
+taken again against the C since.
+
+### December 2026: every package in fewer instructions
+
+Exact retired instructions on rv32imac under QEMU, new code against what was on
+GitHub before it. They are counts, not times, and nothing in this table was run on a chip.
+
+| | what was counted | instructions |
+|---|---|---:|
+| `rusty_rtos_kernel` + `_core` | 34 rows: tasks, notifications, streams, event groups, timers, two cores | **-8.4%**, no row up |
+| `rusty_rtos_demo` | 64 rows of the conformance corpus, traces unchanged | **-19.4%** |
+| `rusty_rtos_heap` | heap_4, allocate and free a pair | **-58.9%** |
+| `rusty_rtos_json` | the first 20 rows: validate, search, iterate | **-32.7%** |
+| `rusty_rtos_mqtt` | a burst of incoming packets | **-46.1%** |
+| `rusty_rtos_sntp` | build a request / accept a response | **-40% / -39%** |
+| `rusty_rtos_backoff` | six of seven rows | **-8 to -14%** |
+| `rusty_rtos_port` | Cortex-M3 critical section / task switch | **-33% / -17%** |
+| `rusty_rtos-capi` | move one C item through the ABI | **-51.3%** |
+
+A second, independent pass reproduced the changes. Not every row fell: finding a
+missing key in a tiny JSON object costs 17.8% more, a backoff that is already
+spent 4.0% more, and on x86-64 the corruption checks leave heap_4 15.2% above
+where it was. Each package's `docs/LEDGER.md` lists every row, both ways.
+
+The same work fixed defects. Among them: FPU state leaking between Cortex-M
+tasks on hard-float targets, writes lost just before a RISC-V switch request, a
+corrupt heap free list walked for ever, the kernel hang the nightly fuzz job had
+been finding, and interrupts left off for good when a task was deleted before
+its own creation had finished.
 
 **On two cores** there is no C arm for cost yet, only agreement (nine
 scenarios trace-identical to FreeRTOS's SMP kernel). Kernel 0.3.2 cut the
