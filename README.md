@@ -154,6 +154,10 @@ against the C kernel, in [`docs/API-COVERAGE.md`](docs/API-COVERAGE.md):
 Measured at kernel `2416bd8f3b20` and demo `d945eb1eab0e`; CI's `census.py --check` fails once either moves, until the census is measured again.
 <!-- API-CENSUS:END -->
 
+The table above was measured before the December 2026 changes to the kernel and
+the demo. Its CI check is red until the coverage and the mutation survey are
+taken again.
+
 | Milestone | |
 |---|---|
 | **K0 family** | passed |
