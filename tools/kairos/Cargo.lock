@@ -125,9 +125,9 @@ source = "git+https://github.com/Remade-With-Rust/rusty_json_turbo?tag=rusty_jso
 
 [[package]]
 name = "rusty_zstd"
-version = "0.5.5"
+version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f743ce79bda6a8821a618eac3cdf178e94d67faf053bf7cf80af76c7b80bda9"
+checksum = "66cd83ee21a7b653039a190e45d1cc97488cb150b789a1128ba41723179850bb"
 
 [[package]]
 name = "serde"
