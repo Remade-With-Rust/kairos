@@ -15,7 +15,7 @@ the crate, so a failure names its crate and nothing else:
 | `gate-thoth` | `thoth` | git tag `v0.4.0`, `default-features = false` |
 | `gate-json` | `rusty_json_turbo` (lib `serde_json`) | `serde_json` `1`, patched to git tag `rusty_json_turbo-v0.3.3`, `no_std + alloc` |
 | `gate-zstd` | `rusty_zstd` | `0.5.5`, `no_std + alloc` |
-| `gate-erasure` | `rusty_erasure-core` | `0.4.5` |
+| `gate-erasure` | `rusty_erasure-core` | `0.4.6` |
 | `gate-time` | `rusty_time-core` | `0.3.3` |
 | `gate-xml` | `rusty_xml` | `0.11.3` |
 
